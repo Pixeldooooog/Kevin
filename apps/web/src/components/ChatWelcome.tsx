@@ -22,17 +22,8 @@ export function ChatWelcome(props: { choosePrompt: (prompt: string) => void }) {
   ];
   return (
     <div class="app-welcome">
-      <div class="welcome-dog">
-        <img src={head} alt="手绘天线小黑狗 Kevin" />
-        <span>嘿，我在。</span>
-      </div>
-      <p class="welcome-overline">KEVIN’S NOTEBOOK · 一起做事的小天地</p>
-      <h3>
-        把想法放下来。
-        <br />
-        <em>我们一起，慢慢做好。</em>
-      </h3>
-      <p>一个问题、一个想法，或一件还没开始的事。</p>
+      <div class="welcome-mark"><img src={head} alt="" /></div>
+      <h3>今天，我们做些什么？</h3>
       <div class="welcome-suggestions">
         <For each={suggestions}>
           {(item) => (

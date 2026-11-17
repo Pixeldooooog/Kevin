@@ -1,9 +1,9 @@
 /* Product shell. Design studio and canvas previews keep their own layouts. */
 .kevin-app {
   display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-columns: 254px minmax(0, 1fr);
   height: 100dvh;
-  background: var(--paper-soft);
+  background: var(--paper);
 }
 .kevin-app button:focus-visible {
   outline: 2px solid var(--focus);
@@ -12,25 +12,25 @@
 .app-sidebar {
   display: flex;
   flex-direction: column;
-  padding: 30px 18px 22px;
+  padding: 20px 12px 16px;
   border-right: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--sidebar);
 }
 .app-brand {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 38px;
+  margin-bottom: 24px;
 }
 .app-brand img {
-  width: 60px;
-  height: 60px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 .app-brand strong {
   display: block;
-  font: bold 29px var(--font-brand);
-  letter-spacing: -1px;
+  font: 500 26px var(--font-brand);
+  letter-spacing: -0.6px;
 }
 .app-brand strong span {
   color: var(--signal-strong);
@@ -42,13 +42,13 @@
 .new-conversation {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 9px;
-  background: var(--ink);
-  color: var(--ink-inverse);
-  border: 1px solid var(--ink);
-  border-radius: 12px;
-  padding: 12px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
   cursor: pointer;
 }
 .new-conversation:disabled {
@@ -57,28 +57,28 @@
 }
 .app-sidebar nav {
   display: grid;
-  gap: 7px;
-  margin-top: 32px;
+  gap: 4px;
+  margin-top: 12px;
 }
 .app-sidebar nav button {
   display: flex;
   align-items: center;
   gap: 13px;
   text-align: left;
-  padding: 13px 15px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
 }
 .app-sidebar nav button:hover {
   background: var(--paper-sunken);
 }
 .app-sidebar nav button[aria-current] {
-  background: var(--signal-soft);
-  color: var(--signal-deep);
+  background: var(--paper-sunken);
+  color: var(--ink);
 }
 .sidebar-note {
   margin-top: auto;
@@ -88,7 +88,7 @@
   color: var(--ink-muted);
 }
 .note-stroke {
-  font: 15px var(--font-title);
+  font: 12px var(--font-body);
 }
 .sidebar-note small {
   font-size: 8px;
@@ -101,12 +101,12 @@
   flex-direction: column;
 }
 .app-toolbar {
-  height: 65px;
+  height: 56px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 30px;
+  padding: 0 24px;
   border-bottom: 1px solid var(--line);
   color: var(--ink-muted);
   font-size: 12px;
@@ -169,7 +169,7 @@
 .kevin-app .thread-header {
   background: transparent;
   border: 0;
-  padding: 24px 32px 12px;
+  padding: 8px 32px 12px;
 }
 .thread-heading {
   min-width: 0;
@@ -190,10 +190,10 @@
 }
 .kevin-app .thread-body {
   background: transparent;
-  padding: 22px max(28px, calc((100% - 720px) / 2));
+  padding: 22px max(28px, calc((100% - 660px) / 2));
 }
 .kevin-app .composer {
-  width: min(760px, calc(100% - 64px));
+  width: min(660px, calc(100% - 64px));
   margin: 0 auto 22px;
   padding: 0;
   border: 0;
@@ -209,15 +209,15 @@
 .composer-companion {
   padding: 0 4px 12px;
 }
-.kevin-app .composer-row {
+.kevin-app .composer-surface {
   padding: 10px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
   background: var(--paper-raised);
-  box-shadow: var(--shadow-tight);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 6%, transparent);
 }
-.kevin-app .composer-row:focus-within {
-  border-color: var(--signal-strong);
+.kevin-app .composer-surface:focus-within {
+  border-color: var(--line-strong);
 }
 .kevin-app .composer-row textarea {
   border: 0;
@@ -227,18 +227,20 @@
   max-height: 200px;
   overflow-y: auto;
   resize: none;
-  font-size: 14px;
+  font-size: 16px;
 }
 .kevin-app .send-button {
   width: 38px;
   height: 38px;
-  border-radius: 12px;
+  border-radius: 10px;
+  background: var(--signal);
+  color: #fff;
 }
 .composer-caption {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 4px 0;
+  padding: 8px 4px 2px;
   color: var(--ink-faint);
   font-size: 10px;
 }
@@ -261,81 +263,20 @@
   text-align: center;
   padding: 8px 0 24px;
 }
-.welcome-dog {
-  position: relative;
-  width: 144px;
-  margin: 0 auto 22px;
-}
-.welcome-dog img {
-  display: block;
-  width: 144px;
-  height: 136px;
-  object-fit: contain;
-}
-.welcome-dog > span {
-  position: absolute;
-  top: 8px;
-  right: -65px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50% 50% 50% 2px;
-  padding: 10px 16px;
-  transform: rotate(7deg);
-  font: 14px var(--font-title);
-}
-.app-welcome .welcome-overline {
-  font-size: 10px;
-  letter-spacing: 1.4px;
-  color: var(--signal-strong);
-}
-.app-welcome h3 {
-  font: 36px/1.5 var(--font-title);
-  margin: 18px 0;
-  letter-spacing: -1px;
-}
-.app-welcome h3 em {
-  font-style: normal;
-  color: var(--ink-muted);
-}
-.app-welcome > p {
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-.welcome-suggestions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 36px;
-  text-align: left;
-}
-.welcome-suggestions button {
-  padding: 17px 15px;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 4px 12px 12px 12px;
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-}
-.welcome-suggestions button:hover {
-  background: var(--signal-soft);
-  border-color: var(--signal-line);
-  transform: translateY(-2px);
-}
-.welcome-suggestions strong {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 500;
-}
-.welcome-suggestions strong span {
-  color: var(--signal-strong);
-}
-.welcome-suggestions small {
-  display: block;
-  margin-top: 9px;
-  color: var(--ink-muted);
-  font-size: 11px;
-}
+.welcome-mark img { width: 48px; height: 48px; object-fit: contain; }
+.app-welcome h3 { font: 32px/1.4 var(--font-title); margin: 16px 0 28px; letter-spacing: -0.6px; }
+.welcome-suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.welcome-suggestions button { padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
+.welcome-suggestions button:hover { background: var(--paper-sunken); }
+.welcome-suggestions strong { display: flex; gap: 20px; font-size: 13px; font-weight: 500; }
+.welcome-suggestions strong span { color: var(--ink-muted); }
+.welcome-suggestions small { display: none; }
+.kevin-app .is-welcome { grid-template-rows: auto minmax(0, 1fr) auto; }
+.kevin-app .is-welcome .composer { margin-bottom: clamp(24px, 18vh, 180px); }
+.kevin-app .is-welcome .message-list { justify-content: flex-end; }
+.kevin-app .is-welcome .app-welcome { margin: 0 auto; }
+.composer-companion:has(span:empty) { display: none; }
+.new-conversation:hover:not(:disabled) { background: var(--paper-sunken); }
 .kevin-app.compact-sidebar {
   grid-template-columns: 64px minmax(0, 1fr);
 }
@@ -360,11 +301,6 @@
   padding: 13px 0;
 }
 @media (max-height: 800px) and (min-width: 721px) {
-  .welcome-dog,
-  .welcome-dog img {
-    width: 110px;
-    height: 105px;
-  }
   .app-welcome h3 {
     font-size: 30px;
     margin: 12px 0;
@@ -429,31 +365,15 @@
   .app-welcome h3 {
     font-size: 23px;
   }
-  .welcome-dog,
-  .welcome-dog img {
-    width: 130px;
-    height: 125px;
-  }
-  .welcome-dog > span {
-    right: -28px;
-    top: 10px;
-    font-size: 11px;
-    padding: 7px;
-  }
   .welcome-suggestions {
-    grid-template-columns: 1fr;
     gap: 8px;
-    margin-top: 22px;
+    margin-top: 12px;
   }
   .welcome-suggestions button {
     padding: 11px;
   }
   .welcome-suggestions small {
     display: none;
-  }
-  .app-welcome .welcome-overline {
-    font-size: 9px;
-    letter-spacing: 0;
   }
   .composer-caption {
     font-size: 10px;
@@ -467,3 +387,19 @@
     transform: none;
   }
 }
+
+@media (max-height: 650px), (max-width: 720px) {
+  .kevin-app .is-welcome .composer { margin-bottom: 16px; }
+  .app-welcome h3 { font-size: 26px; }
+  .welcome-suggestions { gap: 6px; }
+  .welcome-suggestions button { padding: 9px 12px; }
+  .composer-caption { flex-wrap: wrap; }
+}
+
+.connection-notice > svg, .connection-notice button { flex-shrink: 0; }
+.connection-notice button { white-space: nowrap; }
+.kevin-app .composer-row { grid-template-columns: minmax(0, 1fr) 38px; }
+.kevin-app .is-welcome .thread-header { visibility: hidden; }
+
+.kevin-app .composer-row textarea:focus-visible { outline: none; }
+.kevin-app .composer-surface:focus-within { box-shadow: var(--focus-ring); }

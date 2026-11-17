@@ -198,3 +198,12 @@ label > span,
     padding: 10px 0 18px;
   }
 }
+
+/* Shared interaction contract across every product surface. */
+button:disabled { cursor: not-allowed; opacity: .45; }
+:where(button, a, summary, input, select, textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; box-shadow: none; }
+button svg { flex-shrink: 0; }
+::selection { background: var(--signal-soft); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

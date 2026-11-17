@@ -58,8 +58,7 @@ export function RunsView(props: Props) {
     <section class="runs-page">
       <header class="page-intro page-intro-actions">
         <div>
-          <p class="eyebrow">每一次认真，都有记录</p>
-          <h1>一起做过的事。</h1>
+          <h1>运行记录</h1>
           <p>
             回看结果，也看清过程。这里展示最近加载的 {props.runs().length}{" "}
             条运行。
@@ -93,7 +92,7 @@ export function RunsView(props: Props) {
             when={filtered().length}
             fallback={
               <div class="archive-empty">
-                <h2>{search() ? "没有找到这条记录" : "故事才刚开始。"}</h2>
+                <h2>{search() ? "没有找到这条记录" : "暂无运行记录"}</h2>
                 <p>
                   {search()
                     ? "试试其他关键词，或刷新最近的记录。"

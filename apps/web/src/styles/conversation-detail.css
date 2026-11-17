@@ -21,7 +21,7 @@
 .conversation-message {
   min-width: 0;
   font-size: 15px;
-  line-height: 1.85;
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 .message-byline {
@@ -48,11 +48,12 @@
   white-space: pre-wrap;
 }
 .conversation-message-user {
-  margin-left: 40px;
-  border-left: 2px solid var(--signal-line);
+  margin-left: auto;
+  max-width: 90%;
+  border: 0;
   padding: 12px 20px;
-  background: var(--paper);
-  border-radius: 0 10px 10px 0;
+  background: var(--paper-sunken);
+  border-radius: 14px;
 }
 .conversation-message-user .message-byline {
   color: var(--ink-muted);
@@ -75,7 +76,7 @@
   margin: 12px 0;
 }
 .message-prose :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-title);
+  font-family: var(--font-body);
   line-height: 1.5;
   margin: 24px 0 12px;
 }
@@ -103,7 +104,7 @@
   margin: 20px 0;
   padding: 2px 20px;
   color: var(--ink-muted);
-  font-family: var(--font-title);
+  font-family: var(--font-body);
 }
 .message-prose code {
   font: 0.87em/1.7 var(--font-mono);
@@ -216,7 +217,7 @@
   letter-spacing: 1px;
 }
 .approval-intro h3 {
-  font: 23px var(--font-title);
+  font: 600 20px var(--font-body);
   margin: 8px 0;
 }
 .approval-intro p {
@@ -288,7 +289,7 @@
   border-bottom: 1px solid var(--line);
 }
 .work-notebook h2 {
-  font: 24px var(--font-title);
+  font: 600 22px var(--font-body);
   margin: 8px 0 0;
 }
 .work-notebook h2 span {

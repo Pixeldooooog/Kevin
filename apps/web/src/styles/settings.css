@@ -1,0 +1,60 @@
+/* Dimensions derived from the measured Claude Desktop settings shell.
+   See docs/design/kevin-ui-measurements.md for sample and tolerances. */
+.settings-dialog {
+  width: min(1024px, calc(100vw - 48px));
+  height: min(800px, calc(100dvh - 64px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.settings-dialog::backdrop { background: #0006; }
+.settings-frame {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+  grid-template-rows: 44px minmax(0, 1fr);
+  height: 100%;
+}
+.settings-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.settings-header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+.settings-header .icon-button { border: 0; background: transparent; }
+.settings-navigation { padding: 16px; border-right: 1px solid var(--line); overflow-y: auto; }
+.settings-navigation button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 36px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; font-size: 14px; cursor: pointer; margin-bottom: 4px; }
+.settings-navigation button:hover { background: var(--paper-soft); }
+.settings-navigation button[aria-current] { background: var(--paper-sunken); }
+.settings-content { min-width: 0; overflow-y: auto; padding: 16px; }
+.settings-dialog .preferences-page { padding: 0; margin: 0; max-width: none; }
+.settings-scope { margin: 0 0 24px; color: var(--ink-muted); font-size: 12px; line-height: 1.6; }
+.settings-dialog .preference-section { border: 0; padding: 0; }
+.settings-dialog .section-symbol { display: none; }
+.settings-dialog .preference-heading h2 { font-size: 16px; font-weight: 600; }
+.settings-dialog .preference-heading p { font-size: 13px; }
+.settings-dialog .preference-fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.settings-dialog .preference-fields label { grid-template-columns: minmax(120px, 1fr) minmax(0, 1.2fr); align-items: center; gap: 16px; min-height: 54px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.settings-dialog .preference-fields input, .settings-dialog .preference-fields select { background: var(--paper-soft); border-color: transparent; height: 36px; font-size: 14px; }
+.settings-dialog .preference-fields input:focus-visible, .settings-dialog .preference-fields select:focus-visible { border-color: var(--line-strong); }
+.settings-dialog .preference-disclosure { margin-top: 24px; background: transparent; padding: 0 12px; }
+.settings-dialog .preference-prompt textarea { background: var(--paper-soft); border-color: transparent; border-radius: 8px; min-height: 88px; }
+.settings-dialog .preference-toggle { min-height: 69px; }
+.settings-dialog .preference-toggle strong { font-size: 14px; }
+.settings-dialog .preference-toggle small { font-size: 13px; line-height: 1.5; }
+.settings-dialog .preference-toggle input { width: 36px; height: 20px; border: 0; background: var(--line-strong); }
+.settings-dialog .preference-toggle input::after { width: 16px; height: 16px; top: 2px; left: 2px; background: var(--paper-raised); }
+.settings-dialog .preference-toggle input:checked { background: var(--control-selected); }
+.settings-dialog .preference-toggle input:checked::after { left: 18px; }
+@media (max-width: 720px) {
+  .settings-dialog { width: calc(100vw - 16px); height: calc(100dvh - 24px); border-radius: 12px; }
+  .settings-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px auto minmax(0, 1fr); }
+  .settings-navigation { display: flex; gap: 4px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; padding: 8px; }
+  .settings-navigation button { width: auto; white-space: nowrap; margin: 0; padding: 8px; font-size: 12px; }
+  .settings-navigation svg { display: none; }
+  .settings-dialog .preference-fields label { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .settings-dialog .permission-choices { grid-template-columns: minmax(0, 1fr); }
+}
+
+.settings-dialog .preference-fields label > span, .settings-dialog .preference-prompt > span { font-size: 14px; }

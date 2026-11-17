@@ -19,9 +19,9 @@ export function ToolApprovalPanel(props: Props) {
     <Show when={props.requests().length > 0}>
       <div class="approval-panel" aria-label="待确认操作">
         <div class="approval-intro">
-          <span>需要你点个头</span>
-          <h3>这一步，你来决定。</h3>
-          <p>确认下面的操作后，我再继续。</p>
+          <span>操作确认</span>
+          <h3>允许这项操作？</h3>
+          <p>请检查操作目标与参数，然后选择是否允许。</p>
         </div>
         <For each={props.requests()}>
           {(request) => (

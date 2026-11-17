@@ -93,7 +93,7 @@
   min-width: 0;
   padding: 28px;
   border: 1px solid var(--line);
-  border-radius: 4px 14px 14px 14px;
+  border-radius: 12px;
   background: var(--paper-raised);
   min-height: 440px;
 }
@@ -101,7 +101,7 @@
   margin-bottom: 28px;
 }
 .journal-heading h2 {
-  font: 28px var(--font-title);
+  font: 600 24px var(--font-body);
   margin: 14px 0;
 }
 .journal-heading > div {

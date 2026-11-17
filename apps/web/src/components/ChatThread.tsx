@@ -1,4 +1,4 @@
-import { ArrowDown, Send, Square } from "lucide-solid";
+import { ArrowDown, ArrowUp, Square } from "lucide-solid";
 import type { Accessor, Setter } from "solid-js";
 import {
   For,
@@ -54,6 +54,11 @@ export function ChatThread(props: Props) {
   let threadBody: HTMLDivElement | undefined;
   let messageList: HTMLDivElement | undefined;
   const [following, setFollowing] = createSignal(true);
+  const resizeComposer = () => {
+    if (!composerInput) return;
+    composerInput.style.height = "auto";
+    composerInput.style.height = `${Math.min(composerInput.scrollHeight, 200)}px`;
+  };
   const scrollToLatest = () => {
     if (threadBody) threadBody.scrollTop = threadBody.scrollHeight;
     setFollowing(true);
@@ -64,14 +69,15 @@ export function ChatThread(props: Props) {
         threadBody.scrollTop = threadBody.scrollHeight;
     });
     if (messageList) observer.observe(messageList);
-    onCleanup(() => observer.disconnect());
+    window.addEventListener("resize", resizeComposer);
+    onCleanup(() => {
+      observer.disconnect();
+      window.removeEventListener("resize", resizeComposer);
+    });
   });
   createEffect(() => {
     props.input();
-    if (composerInput) {
-      composerInput.style.height = "auto";
-      composerInput.style.height = `${Math.min(composerInput.scrollHeight, 200)}px`;
-    }
+    resizeComposer();
   });
   const conversationTitle = createMemo(
     () =>
@@ -89,10 +95,9 @@ export function ChatThread(props: Props) {
     composerInput?.focus();
   };
   return (
-    <section class="thread-card chat-mainline">
+    <section class="thread-card chat-mainline" classList={{ "is-welcome": isWelcome() }}>
       <div class="thread-header">
         <div class="thread-heading">
-          <p class="eyebrow">与你，一起</p>
           <h2 title={conversationTitle()}>{conversationTitle()}</h2>
         </div>
         <AgentPresence state={props.agentState()} />
@@ -174,67 +179,69 @@ export function ChatThread(props: Props) {
             </span>
           </div>
         </Show>
-        <div class="composer-companion">
+        <div class="composer-companion" role="status">
           <span>
             {props.pendingApprovals().length
-              ? "下一步，需要你点个头。"
+              ? "请确认下方操作后继续。"
               : props.busy()
-                ? "我在处理，你可以随时叫停。"
-                : "留个想法，我们接着往下。"}
+                ? "正在处理，可随时停止。"
+                : ""}
           </span>
         </div>
-        <div class="composer-row">
-          <textarea
-            ref={composerInput}
-            value={props.input()}
-            onInput={(event) => props.setInput(event.currentTarget.value)}
-            onKeyDown={(event) => {
-              if (
-                !event.isComposing &&
-                event.key === "Enter" &&
-                (event.metaKey || event.ctrlKey) &&
-                props.canSend()
-              ) {
-                event.preventDefault();
-                props.send();
+        <div class="composer-surface">
+          <div class="composer-row">
+            <textarea
+              ref={composerInput}
+              value={props.input()}
+              onInput={(event) => props.setInput(event.currentTarget.value)}
+              onKeyDown={(event) => {
+                if (
+                  !event.isComposing &&
+                  event.key === "Enter" &&
+                  (event.metaKey || event.ctrlKey) &&
+                  props.canSend()
+                ) {
+                  event.preventDefault();
+                  props.send();
+                }
+              }}
+              aria-label={copy.chat.inputLabel}
+              placeholder={copy.chat.inputPlaceholder}
+            />
+            <Show
+              when={props.busy()}
+              fallback={
+                <button
+                  class="send-button"
+                  aria-label={copy.chat.send}
+                  title={copy.chat.inputHint}
+                  disabled={!props.canSend()}
+                  onClick={props.send}
+                >
+                  <ArrowUp size={18} />
+                </button>
               }
-            }}
-            aria-label={copy.chat.inputLabel}
-            placeholder={copy.chat.inputPlaceholder}
-          />
-          <Show
-            when={props.busy()}
-            fallback={
+            >
               <button
                 class="send-button"
-                aria-label={copy.chat.send}
-                title={copy.chat.inputHint}
-                disabled={!props.canSend()}
-                onClick={props.send}
+                aria-label="停止当前请求"
+                title="停止当前请求"
+                onClick={props.cancel}
               >
-                <Send size={18} />
+                <Square size={18} />
               </button>
-            }
-          >
-            <button
-              class="send-button"
-              aria-label="停止当前请求"
-              title="停止当前请求"
-              onClick={props.cancel}
-            >
-              <Square size={18} />
+            </Show>
+          </div>
+          <div class="composer-caption">
+            <button onClick={props.openSettings} title="配置模型与权限">
+              {props.model() || "默认模型"}
+              <span>
+                {" "}
+                · {copy.settings.permissionModes[props.permissionMode()]}
+              </span>
             </button>
-          </Show>
-        </div>
-        <div class="composer-caption">
-          <button onClick={props.openSettings} title="配置模型与权限">
-            {props.model() || "默认模型"}
-            <span>
-              {" "}
-              · {copy.settings.permissionModes[props.permissionMode()]}
-            </span>
-          </button>
-          <span>⌘ / Ctrl + Enter 发送</span>
+            <span>⌘ / Ctrl + Enter 发送</span>
+          </div>
         </div>
       </footer>
     </section>

@@ -3,28 +3,29 @@
 :root,
 [data-theme="light"] {
   /* Paper */
-  --paper: #f6f2e9;
-  --paper-soft: #fcf9f2;
-  --paper-raised: #fffdf8;
-  --paper-sunken: #eee9df;
+  --paper: #ffffff;
+  --paper-soft: #f3f3f3;
+  --paper-raised: #ffffff;
+  --paper-sunken: #e5e5e5;
+  --sidebar: #f0f0f0;
 
   /* Ink */
-  --ink: #292621;
-  --ink-muted: #716a60;
-  --ink-faint: #756d62;
-  --ink-inverse: #fffdf8;
+  --ink: #202020;
+  --ink-muted: #6b6a65;
+  --ink-faint: #73726c;
+  --ink-inverse: #ffffff;
 
   /* Lines */
-  --line: #ded7ca;
-  --line-strong: #aaa092;
+  --line: #e6e6e6;
+  --line-strong: #b8b6ae;
 
   /* Signal (the one accent). Never use --signal for small text; use --signal-strong. */
-  --signal: #dea74e;
-  --signal-hover: #cf9a41;
-  --signal-soft: #f6e7c8;
-  --signal-line: #ddc18c;
-  --signal-strong: #805619;
-  --signal-deep: #64400d;
+  --signal: #c6613f;
+  --signal-hover: #b45133;
+  --signal-soft: #f6ebe5;
+  --signal-line: #ddbcac;
+  --signal-strong: #a4482b;
+  --signal-deep: #873b25;
 
   /* Task states — always paired with text */
   --state-ok: #2f6b45;
@@ -41,18 +42,18 @@
   --dog-ink: #272522;
 
   /* Focus */
-  --focus: #a66d19;
-  --focus-ring: 0 0 0 3px #dea74e40;
+  --focus: #9b563c;
+  --focus-ring: 0 0 0 3px #c6613f40;
 
   /* Depth */
-  --shadow: 0 1px 2px #2926210a, 0 18px 54px #29262112;
-  --shadow-tight: 0 2px 0 #29262108;
-  --scrim: #2926214d;
+  --shadow: 0 1px 2px #30302e0a, 0 18px 54px #30302e12;
+  --shadow-tight: 0 2px 0 #30302e08;
+  --scrim: #30302e4d;
 
   /* Type */
-  --font-body: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-title: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-  --font-brand: "Chalkboard SE", "Comic Sans MS", cursive;
+  --font-brand: Georgia, "Songti SC", serif;
   --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 
   /* Space and shape */
@@ -63,9 +64,10 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
-  --radius-control: 11px;
-  --radius-card: 16px;
+  --radius-control: 8px;
+  --radius-card: 12px;
   --control-height: 40px;
+  --control-selected: #2878d7;
 }
 
 /* Dark is previewed in the design studio only until every surface uses tokens. */
@@ -74,6 +76,7 @@
   --paper-soft: #302e28;
   --paper-raised: #302e28;
   --paper-sunken: #38352d;
+  --sidebar: #21211e;
   --ink: #f5eddf;
   --ink-muted: #c0b5a3;
   --ink-faint: #a89d8b;

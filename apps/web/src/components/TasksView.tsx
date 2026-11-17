@@ -89,8 +89,7 @@ export function TasksView(props: Props) {
     <section class="tasks-page">
       <header class="page-intro page-intro-actions">
         <div>
-          <p class="eyebrow">一件一件，认真做好</p>
-          <h1>留给 Kevin 的事。</h1>
+          <h1>任务</h1>
           <p>先记下来，准备好后再开始。进度与结果，都留在这里。</p>
         </div>
         <button class="notebook-primary" onClick={() => setCreating(true)}>

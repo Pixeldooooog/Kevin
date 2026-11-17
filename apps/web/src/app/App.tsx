@@ -22,6 +22,7 @@ export function App() {
   const session = createAgentSession();
   let contentPanel: HTMLDivElement | undefined;
   const [view, setView] = createSignal("chat");
+  const [settingsOpen, setSettingsOpen] = createSignal(false);
   const [compactSidebar, setCompactSidebar] = createSignal(false);
   const [showWork, setShowWork] = createSignal(false);
 
@@ -46,8 +47,11 @@ export function App() {
   return (
     <div class="kevin-app" classList={{ "compact-sidebar": compactSidebar() }}>
       <AppSidebar
-        view={view}
-        setView={setView}
+        view={() => (settingsOpen() ? "settings" : view())}
+        setView={(next) => {
+          if (next === "settings") setSettingsOpen(true);
+          else setView(next);
+        }}
         busy={() => session.busy() || session.pendingApprovals().length > 0}
         newConversation={() => {
           session.clear();
@@ -130,7 +134,7 @@ export function App() {
                   send={session.send}
                   cancel={session.cancel}
                   decideApproval={session.decideApproval}
-                  openSettings={() => setView("settings")}
+                  openSettings={() => setSettingsOpen(true)}
                 />
                 <Show when={showWork()}>
                   <div id="work-panel" class="app-work-panel">
@@ -164,46 +168,47 @@ export function App() {
                 openChat={() => setView("chat")}
               />
             </Match>
-            <Match when={view() === "settings"}>
-              <SettingsView
-                baseUrl={session.baseUrl}
-                setBaseUrl={session.setBaseUrl}
-                token={session.token}
-                setToken={session.setToken}
-                protocol={session.protocol}
-                setProtocol={session.setProtocol}
-                model={session.model}
-                setModel={session.setModel}
-                modelBaseUrl={session.modelBaseUrl}
-                setModelBaseUrl={session.setModelBaseUrl}
-                apiKey={session.apiKey}
-                setApiKey={session.setApiKey}
-                enabledTools={session.enabledTools}
-                setEnabledTools={session.setEnabledTools}
-                permissionMode={session.permissionMode}
-                setPermissionMode={session.setPermissionMode}
-                systemPrompt={session.systemPrompt}
-                setSystemPrompt={session.setSystemPrompt}
-                tenantId={session.tenantId}
-                setTenantId={session.setTenantId}
-                userId={session.userId}
-                setUserId={session.setUserId}
-                agentId={session.agentId}
-                setAgentId={session.setAgentId}
-                workspaceId={session.workspaceId}
-                setWorkspaceId={session.setWorkspaceId}
-                modelProfiles={session.modelProfiles}
-                activeProfile={session.activeProfile}
-                refreshModelProfiles={session.refreshModelProfiles}
-                applyModelProfile={session.applyModelProfile}
-                streaming={session.streaming}
-                setStreaming={session.setStreaming}
-                showDetails={session.showDetails}
-                setShowDetails={session.setShowDetails}
-              />
-            </Match>
           </Switch>
         </div>
+        <Show when={settingsOpen()}>
+          <SettingsView
+            close={() => setSettingsOpen(false)}
+            baseUrl={session.baseUrl}
+            setBaseUrl={session.setBaseUrl}
+            token={session.token}
+            setToken={session.setToken}
+            protocol={session.protocol}
+            setProtocol={session.setProtocol}
+            model={session.model}
+            setModel={session.setModel}
+            modelBaseUrl={session.modelBaseUrl}
+            setModelBaseUrl={session.setModelBaseUrl}
+            apiKey={session.apiKey}
+            setApiKey={session.setApiKey}
+            enabledTools={session.enabledTools}
+            setEnabledTools={session.setEnabledTools}
+            permissionMode={session.permissionMode}
+            setPermissionMode={session.setPermissionMode}
+            systemPrompt={session.systemPrompt}
+            setSystemPrompt={session.setSystemPrompt}
+            tenantId={session.tenantId}
+            setTenantId={session.setTenantId}
+            userId={session.userId}
+            setUserId={session.setUserId}
+            agentId={session.agentId}
+            setAgentId={session.setAgentId}
+            workspaceId={session.workspaceId}
+            setWorkspaceId={session.setWorkspaceId}
+            modelProfiles={session.modelProfiles}
+            activeProfile={session.activeProfile}
+            refreshModelProfiles={session.refreshModelProfiles}
+            applyModelProfile={session.applyModelProfile}
+            streaming={session.streaming}
+            setStreaming={session.setStreaming}
+            showDetails={session.showDetails}
+            setShowDetails={session.setShowDetails}
+          />
+        </Show>
       </main>
     </div>
   );

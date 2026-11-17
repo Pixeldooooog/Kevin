@@ -47,3 +47,14 @@
 - Before each coherent batch, inspect the current branch, dirty files, existing contracts, and relevant tests. After the batch, run checks appropriate to the changed behavior and report remaining verification gaps.
 - Use a leading commit emoji with a concise, concrete message, for example `♻️ Refactor model protocol dispatch`, `🐛 Reject malformed tool arguments`, `✅ Cover streamed provider failures`, or `📝 Document kernel boundaries`.
 - Commit complete, verified functional batches. Do not mix unrelated work or generated artifacts from another task into a commit. Push when authorized; never claim a push or live integration succeeded without checking its result.
+
+## Complete delivery
+
+- 用户提出需求时，默认要求把该部分完整做好：落实实现、前端细节、必要验证和相关规范，直至达到可交付状态。
+- 永远不要以“先给第一版”“先做 MVP”“后续再完善”为理由主动缩减需求或把未完成工作交给用户。除非用户明确要求原型或分阶段交付，否则不要把第一版当作交付终点。
+- 遇到真实阻塞必须准确说明已完成、未验证和阻塞原因；不得以口头声称完成替代实际完成与验证。
+
+## Frontend UI standard
+
+- Before changing Kevin UI, read `docs/design/kevin-ui-standard.md`; reference measurements live in `docs/design/kevin-ui-measurements.md`. Apply the standard across conversation, settings, tasks, run history, controls, and responsive states.
+- Distinguish screenshot measurements, visual estimates, Kevin design decisions, and verified implementation. Do not call an estimate an official Claude CSS value or present untested states as accepted.
