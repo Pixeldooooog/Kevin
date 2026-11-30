@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.lock linguist-generated=true
+bun.lock linguist-generated=true
+go.sum linguist-generated=true
+uv.lock linguist-generated=true
