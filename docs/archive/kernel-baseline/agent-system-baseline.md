@@ -3,7 +3,7 @@
 > 状态：目标设计，待实施与验收；不是当前能力声明。
 > 日期：2026-10-26
 > 路线：Agent 系统基线 B0–B3 → 个人 Agent 产品 P1–P3 → 云端执行 C1。
-> 关联：[Kevin 产品规划](kevin-product-architecture-plan.md)、[实施路线](kevin-implementation-roadmap.md)、[TS 迁移记录](typescript-migration-plan.md)。
+> 关联：[Kevin 产品规划](../../plans/product-architecture.md)、[实施路线](../../plans/implementation-roadmap.md)、[TS 迁移记录](../typescript-migration-plan.md)。
 
 ## 1. 决策与适用范围
 
@@ -28,14 +28,14 @@
 
 | 当前输入 | 可复用内容 | 需要补齐的边界 |
 |---|---|---|
-| [AgentRuntime](../packages/core/src/runtime/agentRuntime.ts) | 运行循环与审批恢复入口 | 显式运行决策、等待/停止语义、依赖隔离 |
-| [RuntimeOptions](../packages/core/src/runtime/runtimeOptions.ts) | 模型与工具运行配置 | 从具体 JsonStateStore 转为 ports；执行信号贯穿工具 |
-| [TaskService](../packages/core/src/tasks/taskService.ts) | Task/Run 关联 | 当前 cancel 只更新状态；需真实取消、排队和恢复 |
-| [PlanningState](../packages/core/src/types/planningTypes.ts) | Run 内计划与 todo | 长期 Plan 跨 Run、版本化，不能直接复用当前生命周期 |
-| [WorkflowPlan](../packages/core/src/workflow/workflowModels.ts) | 工作流节点与边 | 实例化到统一 Task/Run，不另建恢复机制 |
-| [HostServices](../packages/host/src/services/hostServices.ts) | 服务组装入口 | HTTP 与 Terminal 统一连接状态所有者，避免重复调度 |
-| [工具注册](../packages/core/src/tools/toolRegistry.ts) | 文件、Git、Web、MCP 等工具 | 参数、权限、副作用分类、取消与预算的统一执行契约 |
-| [Memory](../packages/core/src/memory/memoryTools.ts) | 记忆操作入口 | Markdown 事实源、来源确认、冲突与索引修复 |
+| [AgentRuntime](../../../packages/core/src/runtime/agentRuntime.ts) | 运行循环与审批恢复入口 | 显式运行决策、等待/停止语义、依赖隔离 |
+| [RuntimeOptions](../../../packages/core/src/runtime/runtimeOptions.ts) | 模型与工具运行配置 | 从具体 JsonStateStore 转为 ports；执行信号贯穿工具 |
+| [TaskService](../../../packages/core/src/tasks/taskService.ts) | Task/Run 关联 | 当前 cancel 只更新状态；需真实取消、排队和恢复 |
+| [PlanningState](../../../packages/core/src/types/planningTypes.ts) | Run 内计划与 todo | 长期 Plan 跨 Run、版本化，不能直接复用当前生命周期 |
+| [WorkflowPlan](../../../packages/core/src/workflow/workflowModels.ts) | 工作流节点与边 | 实例化到统一 Task/Run，不另建恢复机制 |
+| [HostServices](../../../packages/host/src/services/hostServices.ts) | 服务组装入口 | HTTP 与 Terminal 统一连接状态所有者，避免重复调度 |
+| [工具注册](../../../packages/core/src/tools/toolRegistry.ts) | 文件、Git、Web、MCP 等工具 | 参数、权限、副作用分类、取消与预算的统一执行契约 |
+| [Memory](../../../packages/core/src/memory/memoryTools.ts) | 记忆操作入口 | Markdown 事实源、来源确认、冲突与索引修复 |
 
 以上是静态核对结果，不代表本次已通过运行测试。B0 为旧能力逐项记录：复用、补齐、替代、有意淘汰或外部待验收；淘汰必须写明理由和兼容影响。
 
@@ -222,12 +222,12 @@ B3 通过要求 K01–K18 中除独立暂缓的 K06 外，在冻结范围内具�
 
 ## 实施记录
 
-- [B0 首批实现与证据](baseline/b0-evidence.md)：安全默认值、存储端口、版本化执行契约及 SQLite/macOS 隔离试验。B0 尚有未关闭项，详见逐能力映射。
+- [B0 首批实现与证据](b0-evidence.md)：安全默认值、存储端口、版本化执行契约及 SQLite/macOS 隔离试验。B0 尚有未关闭项，详见逐能力映射。
 
 
 ## 2026-10-26 范围调整：沙箱暂缓
 
 用户明确决定暂缓沙箱后端上线，保留 Windows MXC、macOS 原生、Linux 原生和可选容器适配点。Docker 不作为个人本地执行的前置依赖。当前 LocalExecutor 是宿主执行，提供输出界限、超时与 POSIX 进程组回收；不保护宿主文件、网络和凭据，也不能约束逃离进程组的进程。请求 isolated 策略一律失败关闭，直到真实后端及相关工具路由完成验收。其他 B1/B2/B3 工作继续，不以本次延期暗示 K06 已完成。
 
-- [执行器预留与当前边界 ADR](baseline/adr-001-local-execution.md)
-- [第二批工具与生命周期证据](baseline/b1-execution-evidence.md)
+- [执行器预留与当前边界 ADR](adr-001-local-execution.md)
+- [第二批工具与生命周期证据](b1-execution-evidence.md)

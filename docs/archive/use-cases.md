@@ -1,5 +1,7 @@
 # Use Cases
 
+状态：已归档（2026-11-30）。描述的是内核拆分前的结构，只作历史参考；现行结构见 [架构](../architecture.md)。
+
 ## Local Coding Assistant
 
 ```bash

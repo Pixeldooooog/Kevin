@@ -75,7 +75,7 @@ const report = {
   legacyRegisteredNames: [...legacyNames].sort(([a], [b]) => a.localeCompare(b)).map(([name, sources]) => ({ name, sources, disposition: currentNames.has(name) ? "same_name_present_semantics_pending" : "missing_name_requires_review" })),
   currentTools: current.map(tool => ({ ...tool, disposition: "retained_compatibility_pending_B1_contract_audit" }))
 };
-const target = "docs/baseline/migration-inventory.json";
+const target = "docs/archive/kernel-baseline/migration-inventory.json";
 const serialized = JSON.stringify(report, null, 2) + "\n";
 if (process.argv.includes("--check")) {
   if (await readFile(target, "utf8") !== serialized) throw Error("Migration inventory drift; regenerate and review changes");

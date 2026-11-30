@@ -1,5 +1,7 @@
 # Python → TypeScript 迁移评估与执行方案
 
+状态：已归档（2026-11-30）。描述的是内核拆分前的结构，只作历史参考；现行结构见 [架构](../architecture.md)。
+
 ## 最终目标
 
 仓库运行时由 Bun/TypeScript 提供，产品入口统一落在 `apps/*` 和 `packages/*`；Python runtime、Python bridge、FastAPI/Typer 入口及 Python packaging 不再属于仓库实现。
@@ -53,4 +55,4 @@ apps/web       ─┼─> packages/host ─> packages/core
 
 ## 基线补审（2026-10-26）
 
-上述“已完成”指启动链和源码迁移，不代表所有旧能力的行为等价。新增 [迁移清单与支持矩阵](baseline/support-matrix.md)：对旧 revision 的 450 个 `src/agents` Python 文件逐一归类，明确 sandbox、持久化、审计/产物等缺口；37 个静态注册工具名存在不等于 120 个当前工具全部完成语义验收。沙箱后端按用户决定独立暂缓，其他基线继续。
+上述“已完成”指启动链和源码迁移，不代表所有旧能力的行为等价。新增 [迁移清单与支持矩阵](kernel-baseline/support-matrix.md)：对旧 revision 的 450 个 `src/agents` Python 文件逐一归类，明确 sandbox、持久化、审计/产物等缺口；37 个静态注册工具名存在不等于 120 个当前工具全部完成语义验收。沙箱后端按用户决定独立暂缓，其他基线继续。

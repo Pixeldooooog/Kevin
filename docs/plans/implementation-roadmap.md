@@ -3,7 +3,7 @@
 > 版本：v1.2（基线先行，产品分层）
 > 日期：2026-10-26
 > 目标：将当前 `Agents` TypeScript runtime 演进为一个本地优先、可云化的个人长期运行 Agent，产品名为 Kevin。
-> 关联方案：[Agent 系统基线设计与验收矩阵](agent-system-baseline.md)、[Kevin 产品与架构规划](kevin-product-architecture-plan.md)
+> 关联方案：[Agent 系统基线设计与验收矩阵](../archive/kernel-baseline/agent-system-baseline.md)、[Kevin 产品与架构规划](product-architecture.md)
 > 优先级：系统契约和基线完成定义以基线文档为准；本文件中的 SQL/API 示例在 B0 转为正式契约前属于设计输入。
 
 ## 0. 复核结论、假设和边界
@@ -127,7 +127,7 @@ packages/
   host/                常驻服务、API、事件传输、认证和组装
 ```
 
-依赖方向和所有权以 [基线第 3 节](agent-system-baseline.md#3-系统分层与所有权) 为准。core 不导入具体 SQL、HTTP、UI 或宿主执行实现；personal 不绕过 execution 执行工具。CLI/Web/Terminal 连接同一个本地状态与调度所有者。先解耦接口，按职责逐批迁移，不以目录搬迁代替行为验收。
+依赖方向和所有权以 [基线第 3 节](../archive/kernel-baseline/agent-system-baseline.md#3-系统分层与所有权) 为准。core 不导入具体 SQL、HTTP、UI 或宿主执行实现；personal 不绕过 execution 执行工具。CLI/Web/Terminal 连接同一个本地状态与调度所有者。先解耦接口，按职责逐批迁移，不以目录搬迁代替行为验收。
 
 ## 4. 核心领域模型
 
@@ -689,7 +689,7 @@ CLI 的安装方式不改变 Agent runtime；`kevin` 只是调用同一套 `pack
 
 ## 11. 分阶段实施
 
-先完成完整系统基线，再收敛个人产品形态。基线完成定义和 K01–K18 以 [基线文档](agent-system-baseline.md) 为准；旧 Phase 编号及周数不再作为开发顺序。
+先完成完整系统基线，再收敛个人产品形态。基线完成定义和 K01–K18 以 [基线文档](../archive/kernel-baseline/agent-system-baseline.md) 为准；旧 Phase 编号及周数不再作为开发顺序。
 
 ### B0：契约、基线映射与技术验证
 
@@ -880,7 +880,7 @@ CLI 的安装方式不改变 Agent runtime；`kevin` 只是调用同一套 `pack
 
 ## 16. 第一批开发任务
 
-第一批按 [基线文档第 10 节](agent-system-baseline.md#10-交付关口与首批任务) 执行：能力映射与证据登记 → 版本化契约 → 安全默认值 → SQLite/常驻服务 spike 与隔离接口预留 → core ports 解耦 → 三类场景的薄验证入口。
+第一批按 [基线文档第 10 节](../archive/kernel-baseline/agent-system-baseline.md#10-交付关口与首批任务) 执行：能力映射与证据登记 → 版本化契约 → 安全默认值 → SQLite/常驻服务 spike 与隔离接口预留 → core ports 解耦 → 三类场景的薄验证入口。
 
 命名迁移、最终页面设计和云端实现分别进入 P/C 阶段。不能只先建业务表而遗漏 Action Ledger、授权、输入队列和恢复契约，也不能在 Worker 尚未实现时宣称已经通过租约恢复验收。
 

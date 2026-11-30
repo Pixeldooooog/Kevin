@@ -5,7 +5,7 @@
 > 目标：把当前 `Agents` 仓库收敛为一个可长期运行、可审查、可配置、可分发的单 Agent 产品，产品名为 **Kevin**。
 > 范围：本方案覆盖产品定位、能力边界、系统架构、配置、数据库、界面、仓库治理、分发方式、迁移路线和验收标准。
 
-> 复核说明：[Agent 系统基线设计与验收矩阵](agent-system-baseline.md) 规定系统分层、执行契约和基线完成定义；[实施路线](kevin-implementation-roadmap.md) 规定 B0–B3、P1–P3、C1 顺序。本文件保留完整个人产品目标，页面/配置/SQL 示例为产品设计输入。当前仓库尚未完成这些目标能力。
+> 复核说明：[Agent 系统基线设计与验收矩阵](../archive/kernel-baseline/agent-system-baseline.md) 规定系统分层、执行契约和基线完成定义；[实施路线](implementation-roadmap.md) 规定 B0–B3、P1–P3、C1 顺序。本文件保留完整个人产品目标，页面/配置/SQL 示例为产品设计输入。当前仓库尚未完成这些目标能力。
 
 ## 1. 结论先行
 
@@ -107,7 +107,7 @@ flowchart LR
 
 ## 5. 建议的整体架构
 
-采用“客户端 → 个人 Agent 服务 → Agent 系统基线 → 基础设施适配器”的分层。完整结构、模块所有权和目录以 [基线第 3 节](agent-system-baseline.md#3-系统分层与所有权) 为准。
+采用“客户端 → 个人 Agent 服务 → Agent 系统基线 → 基础设施适配器”的分层。完整结构、模块所有权和目录以 [基线第 3 节](../archive/kernel-baseline/agent-system-baseline.md#3-系统分层与所有权) 为准。
 
 - 内核负责运行语义、上下文和动作决策，不直接操作数据库或启动宿主进程。
 - execution 负责持久工作、调度、权限强制执行、恢复和预算。
@@ -123,7 +123,7 @@ flowchart LR
 
 ### 6.1 Run 生命周期
 
-标准状态为 `queued / preparing / running / waiting_input / waiting_approval / paused / reconciling / completed / failed / cancelled / expired`；它们是状态集合，不是必须依次经过的流水线。合法转换、Action 状态及恢复规则见 [基线第 4–5 节](agent-system-baseline.md#4-领域对象和生命周期)。
+标准状态为 `queued / preparing / running / waiting_input / waiting_approval / paused / reconciling / completed / failed / cancelled / expired`；它们是状态集合，不是必须依次经过的流水线。合法转换、Action 状态及恢复规则见 [基线第 4–5 节](../archive/kernel-baseline/agent-system-baseline.md#4-领域对象和生命周期)。
 
 自动恢复保持 Run ID、更新 lease epoch；明确的新执行轮次创建新 Run。结果不确定的 Action 为 unknown，Run 进入 reconciling，不自动重放副作用。状态转换、输入、审批和预算持久化；长时间等待释放执行租约。
 
@@ -489,7 +489,7 @@ kevin doctor
 
 ### 12.2 推荐仓库结构
 
-包职责沿用 [系统基线](agent-system-baseline.md#3-系统分层与所有权)：core、execution、personal、storage、providers、connectors、executors、host 与 apps。产品发行另包含 migrations、config/examples、deploy、docs/adr、安装脚本和发布工作流。命名与配置兼容迁移属于 P1/P3，不作为 B0 的前置大规模改名任务。
+包职责沿用 [系统基线](../archive/kernel-baseline/agent-system-baseline.md#3-系统分层与所有权)：core、execution、personal、storage、providers、connectors、executors、host 与 apps。产品发行另包含 migrations、config/examples、deploy、docs/adr、安装脚本和发布工作流。命名与配置兼容迁移属于 P1/P3，不作为 B0 的前置大规模改名任务。
 
 ### 12.3 对外可分发的仓库要求
 
@@ -506,7 +506,7 @@ kevin doctor
 
 ## 13. 迁移实施路线
 
-与 [实施路线第 11 节](kevin-implementation-roadmap.md#11-分阶段实施) 使用同一组编号：
+与 [实施路线第 11 节](implementation-roadmap.md#11-分阶段实施) 使用同一组编号：
 
 | 阶段 | 目标 |
 |---|---|

@@ -1,5 +1,7 @@
 # Otto 核心依赖
 
+最后更新：2026-11-30
+
 Kevin 的原 `packages/core` 已迁至私有仓库
 [Pixeldooooog/otto](https://github.com/Pixeldooooog/otto)。Kevin 保留
 `packages/host`、`apps/*` 与产品配置，通过 `@pixeldooooog/otto-core`

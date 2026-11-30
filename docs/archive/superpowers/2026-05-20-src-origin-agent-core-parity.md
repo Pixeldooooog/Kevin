@@ -1,5 +1,7 @@
 # Src-Origin Agent Core Parity
 
+状态：已归档（2026-11-30）。早期设计与计划，只作历史参考。
+
 ## Goal
 
 Make `src/agents` capability-compatible with `nexus-code/src-origin` (now a sibling local checkout outside this repo) at the agent core and SDK boundary.

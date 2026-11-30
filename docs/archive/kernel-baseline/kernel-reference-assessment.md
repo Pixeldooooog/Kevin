@@ -2,7 +2,7 @@
 
 日期：2026-10-26。状态：评估记录，未据此实施新功能。
 
-> 来源更正：用户确认 `nexus-code` 是此前自行迁移、补全的 CC 风格实现，不能当作官方 CC 源码或成熟行为的权威依据。下文“CC”仅指这份历史参考，所有采用建议均需独立验证。完整复审见 [nexus-code 整体审查](nexus-code-review.md)。
+> 来源更正：用户确认 `nexus-code` 是此前自行迁移、补全的 CC 风格实现，不能当作官方 CC 源码或成熟行为的权威依据。下文“CC”仅指这份历史参考，所有采用建议均需独立验证。完整复审见 nexus-code 整体审查。
 
 ## 目的与证据范围
 
@@ -28,26 +28,26 @@
 
 | 领域 | 源码观察 | Kevin 适合吸收的内容 |
 | --- | --- | --- |
-| 会话连续性 | [QueryEngine.ts](../../../nexus-code/src-origin/QueryEngine.ts) 将用户输入追加到 mutableMessages，并在模型请求前保存 transcript | 区分 session 历史、一次 run、一次模型请求；定义输入何时被接受和保存，以及后续请求如何带入历史 |
-| 上下文预算 | [query.ts](../../../nexus-code/src-origin/query.ts)、[microCompact.ts](../../../nexus-code/src-origin/services/compact/microCompact.ts)、[autoCompact.ts](../../../nexus-code/src-origin/services/compact/autoCompact.ts) 协调工具结果预算、裁剪和压缩；自动压缩有连续失败保护 | 保留完整工具调用/结果关联；预算作用于请求投影；压缩失败不能无限循环；摘要和压缩边界需要可追溯 |
-| 工具契约 | [Tool.ts](../../../nexus-code/src-origin/Tool.ts) 包含输入验证、依赖输入的并发安全判断、只读/破坏性声明、中断策略和结果上限 | 工具能否并发应由已验证输入及资源影响决定；结果必须有预算；取消语义应显式表达 |
-| 执行调度 | [StreamingToolExecutor.ts](../../../nexus-code/src-origin/services/tools/StreamingToolExecutor.ts) 区分可并发与独占工具，并管理顺序和子取消控制 | 参考调度约束与结果对应关系；先保证正确顺序、取消传播和有界并发，再讨论优化 |
-| 权限判定 | [permissions.ts](../../../nexus-code/src-origin/utils/permissions/permissions.ts) 结合规则和工具自己的权限检查 | 同一份输入、资源范围与策略应得到同一个结构化决定，解释接口与真实执行共享权威判定 |
-| 恢复与终止 | [query.ts](../../../nexus-code/src-origin/query.ts)、[stopHooks.ts](../../../nexus-code/src-origin/query/stopHooks.ts) 区分上下文、输出长度、停止 Hook 等路径 | 区分重试、压缩后重试、续写、终止和用户取消；每条恢复路径有次数/预算上限 |
-| 文件修改保护 | [FileEditTool.ts](../../../nexus-code/src-origin/tools/FileEditTool/FileEditTool.ts) 核对读取状态、时间及内容 | 对照 Kevin 已有 read-before-write 能力补充边界测试，不把已有能力误判为缺失 |
+| 会话连续性 | QueryEngine.ts 将用户输入追加到 mutableMessages，并在模型请求前保存 transcript | 区分 session 历史、一次 run、一次模型请求；定义输入何时被接受和保存，以及后续请求如何带入历史 |
+| 上下文预算 | query.ts、microCompact.ts、autoCompact.ts 协调工具结果预算、裁剪和压缩；自动压缩有连续失败保护 | 保留完整工具调用/结果关联；预算作用于请求投影；压缩失败不能无限循环；摘要和压缩边界需要可追溯 |
+| 工具契约 | Tool.ts 包含输入验证、依赖输入的并发安全判断、只读/破坏性声明、中断策略和结果上限 | 工具能否并发应由已验证输入及资源影响决定；结果必须有预算；取消语义应显式表达 |
+| 执行调度 | StreamingToolExecutor.ts 区分可并发与独占工具，并管理顺序和子取消控制 | 参考调度约束与结果对应关系；先保证正确顺序、取消传播和有界并发，再讨论优化 |
+| 权限判定 | permissions.ts 结合规则和工具自己的权限检查 | 同一份输入、资源范围与策略应得到同一个结构化决定，解释接口与真实执行共享权威判定 |
+| 恢复与终止 | query.ts、stopHooks.ts 区分上下文、输出长度、停止 Hook 等路径 | 区分重试、压缩后重试、续写、终止和用户取消；每条恢复路径有次数/预算上限 |
+| 文件修改保护 | FileEditTool.ts 核对读取状态、时间及内容 | 对照 Kevin 已有 read-before-write 能力补充边界测试，不把已有能力误判为缺失 |
 
 ### Kevin 检查时发现的具体风险
 
-1. **压缩和回退的单位过细。** [sessionContextToolHandlers.ts](../../packages/core/src/session/sessionContextToolHandlers.ts) 的压缩保留最后两条非 system 消息，回退按单条消息删除。这不能保证 assistant tool call 与其结果成组保留，存在孤立结果的风险。应先定义合法消息组和可回退边界，再修改算法。
-2. **权限解释与执行可能不一致。** [permissionDecisions.ts](../../packages/core/src/permissions/permissionDecisions.ts) 在默认允许模式下给出 allow，而 [runtimeToolPermissions.ts](../../packages/core/src/runtime/runtimeToolPermissions.ts) 对外部 MCP 工具及 `hook.add` / `hook.delete` 另行要求批准。应合并判定来源，保留现有更严格的执行约束，不能以统一为名降低权限要求。
-3. **普通新 Run 的消息初始化不等于会话恢复。** [runtimeMessages.ts](../../packages/core/src/runtime/runtimeMessages.ts) 的 `runtimeStartMessages` 返回 system 和当前 user 消息。需要沿实际入口确认何处拼接历史；界面能显示历史，不足以证明模型请求带上了历史。这不是“整个仓库完全没有历史功能”的结论。
+1. **压缩和回退的单位过细。** [sessionContextToolHandlers.ts](../../../packages/core/src/session/sessionContextToolHandlers.ts) 的压缩保留最后两条非 system 消息，回退按单条消息删除。这不能保证 assistant tool call 与其结果成组保留，存在孤立结果的风险。应先定义合法消息组和可回退边界，再修改算法。
+2. **权限解释与执行可能不一致。** [permissionDecisions.ts](../../../packages/core/src/permissions/permissionDecisions.ts) 在默认允许模式下给出 allow，而 [runtimeToolPermissions.ts](../../../packages/core/src/runtime/runtimeToolPermissions.ts) 对外部 MCP 工具及 `hook.add` / `hook.delete` 另行要求批准。应合并判定来源，保留现有更严格的执行约束，不能以统一为名降低权限要求。
+3. **普通新 Run 的消息初始化不等于会话恢复。** [runtimeMessages.ts](../../../packages/core/src/runtime/runtimeMessages.ts) 的 `runtimeStartMessages` 返回 system 和当前 user 消息。需要沿实际入口确认何处拼接历史；界面能显示历史，不足以证明模型请求带上了历史。这不是“整个仓库完全没有历史功能”的结论。
 
 上述记录不表示清理后的代码仍有同样问题；实施时应重新沿调用链确认并写行为测试。
 
 ### 不直接采用的 CC 做法
 
 - `Tool.ts` 同时包含 React 渲染能力；Kevin 内核不能依赖 UI。
-- [SkillTool.ts](../../../nexus-code/src-origin/tools/SkillTool/SkillTool.ts) 会将 Skill 的 allowedTools 加入权限规则；Kevin 保持“加载 Skill 不授予工具权限”。[loadSkillsDir.ts](../../../nexus-code/src-origin/skills/loadSkillsDir.ts) 的本地动态 shell 展开也不能成为旁路执行入口。
+- SkillTool.ts 会将 Skill 的 allowedTools 加入权限规则；Kevin 保持“加载 Skill 不授予工具权限”。loadSkillsDir.ts 的本地动态 shell 展开也不能成为旁路执行入口。
 - 不因 CC 有流式工具执行，就在模型完整 turn 校验之前执行副作用工具；如未来需要，应独立设计并证明安全边界。
 - 不复制 IDE、OAuth、团队、遥测、实验开关或整个目录树。
 - `query.ts` 引用的 `services/compact/reactiveCompact.ts` 在该快照缺失；不能根据导入语句宣称已读到或验证其完整实现。

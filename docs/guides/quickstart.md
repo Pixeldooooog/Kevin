@@ -1,69 +1,72 @@
-# Kevin Quickstart
+# 快速开始
 
-## Requirements
+最后更新：2026-11-30
 
-- Bun 1.4.4 and Git
-- macOS or Linux for local command execution
-- At least one model provider key
-- Docker only if you build or run the container image
+## 环境要求
 
-## Install
+- Bun 1.4.4（见 `.bun-version`）与 Git
+- GitHub CLI，以及能读取私有仓库 Otto 的账号（下载内核发布包，见 [Otto 依赖](otto-dependency.md)）
+- 本地执行命令需要 macOS 或 Linux
+- 至少一个模型 provider 的密钥
+- 只有构建或运行容器镜像时才需要 Docker
+
+## 安装
 
 ```bash
-bun install
+make setup          # 下载 otto.lock.json 固定的 Otto 包、安装依赖并启用提交钩子
 cp .env.example .env
 ```
 
-Add a provider key:
+填入一个 provider 密钥：
 
 ```bash
 OPENAI_API_KEY=...
 OPENAI_MODEL=your-model-id
 ```
 
-## Run The Terminal
+## 运行终端界面
 
 ```bash
-bun run tui
+make tui
 ```
 
-Useful slash commands:
+常用斜杠命令：
 
-| Command | Purpose |
+| 命令 | 作用 |
 |---|---|
-| `/status` | Show runtime state |
-| `/model` | List or switch model profiles |
-| `/sessions` | List saved terminal sessions |
-| `/resume <id>` | Resume a saved terminal session |
-| `/tasks` | List task records |
-| `/permissions` | Show permission state |
-| `/prompt` | Inspect prompt context |
-| `/diff` | Show workspace diff |
+| `/status` | 查看运行时状态 |
+| `/model` | 列出或切换模型配置 |
+| `/sessions` | 列出保存的终端会话 |
+| `/resume <id>` | 恢复保存的终端会话 |
+| `/tasks` | 列出任务记录 |
+| `/permissions` | 查看权限状态 |
+| `/prompt` | 查看提示词上下文 |
+| `/diff` | 查看工作区 diff |
 
-## Run The Web UI
+## 运行网页界面
 
 ```bash
-bun run web
+make web
 ```
 
-Open `http://localhost:8020/ui/`.
+打开 `http://localhost:8020/ui/`。
 
-For local frontend iteration, explicitly configure the Host browser origins in `.env`:
+本地迭代前端时，在 `.env` 中显式配置宿主允许的浏览器来源：
 
 ```dotenv
 CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
 
-Then run:
+然后运行：
 
 ```bash
-bun run dev-web
+make dev            # 宿主 + Vite 开发服务器
 ```
 
-## Call The HTTP API
+## 调用 HTTP API
 
 ```bash
-bun run host
+make server
 ```
 
 ```bash
@@ -71,7 +74,7 @@ curl -fsS http://127.0.0.1:8020/health
 curl -fsS http://127.0.0.1:8020/api/v1/agent/model-profiles
 ```
 
-Chat request:
+对话请求：
 
 ```bash
 curl -X POST http://127.0.0.1:8020/api/v1/agent/chat \
@@ -79,7 +82,7 @@ curl -X POST http://127.0.0.1:8020/api/v1/agent/chat \
   -d '{"message":"Summarize this repository","model_profile":"openai"}'
 ```
 
-Streaming request:
+流式请求：
 
 ```bash
 curl -N -X POST http://127.0.0.1:8020/api/v1/agent/chat/stream \
@@ -87,10 +90,9 @@ curl -N -X POST http://127.0.0.1:8020/api/v1/agent/chat/stream \
   -d '{"message":"Summarize this repository","model_profile":"openai"}'
 ```
 
-## Verify
+## 验证
 
 ```bash
-bun run typecheck
-bun run test
-bun run --cwd apps/terminal app-flow-smoke
+make check                                    # 类型检查、测试、终端冒烟与文档检查
+bun run --cwd apps/terminal app-flow-smoke    # 终端完整流程冒烟
 ```

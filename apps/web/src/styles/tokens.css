@@ -1,5 +1,5 @@
 /* Kevin design tokens — the only place color, type, and spacing values are defined.
-   Values follow docs/design/kevin-ui.md. Components use these variables, never raw colors. */
+   Values follow docs/specs/ui-design.md. Components use these variables, never raw colors. */
 :root,
 [data-theme="light"] {
   /* Paper */

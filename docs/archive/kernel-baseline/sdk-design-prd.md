@@ -16,9 +16,9 @@ Kevin Agent SDK 是一套可以嵌入宿主、通过服务调用、被不同产�
 
 ### 范围与文档关系
 
-- [系统基线](../agent-system-baseline.md) 仍规定整体生命周期、不变量和 B0–B3 / 产品 / 云端范围。
+- [系统基线](agent-system-baseline.md) 仍规定整体生命周期、不变量和 B0–B3 / 产品 / 云端范围。
 - [内核边界](kernel-boundaries.md) 与 [验收记录](kernel-acceptance.md) 保留现有 P0–P6 的实现和历史证据；本文件定义下一轮模块收敛与 SDK 交付方式，不把已完成阶段清零重做。
-- [nexus-code 审查](nexus-code-review.md) 提供历史实现经验；[参考评估](kernel-reference-assessment.md) 区分它与 nxs 的借鉴价值。两者都不是 Kevin 的正确性标准。
+- nexus-code 审查 提供历史实现经验；[参考评估](kernel-reference-assessment.md) 区分它与 nxs 的借鉴价值。两者都不是 Kevin 的正确性标准。
 - 下文 D0–D6 是本方案的开发批次，与原 P0–P6 不同，也不替代系统基线的 B/P/C 阶段。超出现有批准范围的目标单独列出，不能悄悄并入本轮。
 
 ## 2. 完整目标与当前不启动的能力

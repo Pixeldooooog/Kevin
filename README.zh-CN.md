@@ -1,4 +1,4 @@
-> Agent core now lives in the private [Otto repository](https://github.com/Pixeldooooog/otto). Building Kevin requires Otto read access. See [setup and CI credentials](docs/otto-dependency.md).
+> Agent core now lives in the private [Otto repository](https://github.com/Pixeldooooog/otto). Building Kevin requires Otto read access. See [setup and CI credentials](docs/guides/otto-dependency.md).
 
 <a id="top"></a>
 
@@ -49,7 +49,7 @@ Kevin 正在成为一个围绕你的文件、工具和项目工作的个人智�
 当前仓库提供 TypeScript 智能体运行时、Web 界面、终端界面与 SDK。现阶段先补齐执行与持久化基线，再完善个人产品体验。
 
 > [!NOTE]
-> **开发预览阶段。** 持久任务恢复、基于 Markdown 的个人记忆、后台例行工作仍在规划与开发中。原生沙箱后端暂缓上线；当前本地命令以宿主进程权限执行。已验证范围见[支持矩阵](docs/baseline/support-matrix.md)。
+> **开发预览阶段。** 持久任务恢复、基于 Markdown 的个人记忆、后台例行工作仍在规划与开发中。原生沙箱后端暂缓上线；当前本地命令以宿主进程权限执行。已验证范围见[支持矩阵](docs/archive/kernel-baseline/support-matrix.md)。
 
 ## 和 Kevin 一起工作
 
@@ -68,7 +68,7 @@ Kevin 正在成为一个围绕你的文件、工具和项目工作的个人智�
 ```bash
 git clone https://github.com/Pixeldooooog/Kevin.git kevin
 cd kevin
-bun run setup
+make setup
 cp .env.example .env
 ```
 
@@ -81,12 +81,12 @@ OPENAI_API_KEY=your-api-key
 OPENAI_MODEL=your-model-id
 ```
 
-使用 OpenAI-compatible 服务时，再设置 `OPENAI_BASE_URL`。其他服务和命名模型配置见[配置说明](docs/configuration.md)。本地运行不等于离线推理：模型请求会发送到你配置的服务地址。
+使用 OpenAI-compatible 服务时，再设置 `OPENAI_BASE_URL`。其他服务和命名模型配置见[配置说明](docs/guides/configuration.md)。本地运行不等于离线推理：模型请求会发送到你配置的服务地址。
 
 ### ③ 打开 Kevin
 
 ```bash
-bun run web
+make web
 ```
 
 浏览器访问 **[http://127.0.0.1:8020/ui/](http://127.0.0.1:8020/ui/)**。
@@ -94,10 +94,10 @@ bun run web
 如果希望使用终端界面，改为运行：
 
 ```bash
-bun run tui
+make tui
 ```
 
-终端提供 `/status`、`/model`、`/sessions` 和 `/resume` 等命令。各客户端与共享运行时的行为仍在统一中，详见[基线计划](docs/agent-system-baseline.md)。
+终端提供 `/status`、`/model`、`/sessions` 和 `/resume` 等命令。各客户端与共享运行时的行为仍在统一中，详见[基线计划](docs/archive/kernel-baseline/agent-system-baseline.md)。
 
 ### 试一个具体任务
 
@@ -153,7 +153,7 @@ bun run tui
 
 - 启动 Web 后访问 `/ui/?design`，查看角色状态、组件和浅深配色。
 - 访问 `/ui/?design=workspace`，体验材料展开、改稿与确认流程。该原型使用示例数据，不调用模型或工具。
-- [设计规范](docs/design/kevin-ui.md)：角色、组件、动效与接入边界。
+- [设计规范](docs/specs/ui-design.md)：角色、组件、动效与接入边界。
 - [天线狗素材包](assets/kevin-kit/v1/README.md)：倾听、思考、执行、待确认等静态素材。
 
 </details>
@@ -167,7 +167,7 @@ bun run tui
 | ⏱️ **命令有界** | 默认超时 **30 秒**，上限 **120 秒**。stdout、stderr 各保留最多 **128 KiB**，超限结果明确标记截断。 |
 | 💾 **当前存储** | Run、Task 使用 JSON store。SQLite 已完成可行性试验，正式适配器、崩溃恢复与持久调度尚未接入。 |
 
-修改部署或执行设置前，请阅读[执行器决策记录](docs/baseline/adr-001-local-execution.md)和[配置说明](docs/configuration.md)。
+修改部署或执行设置前，请阅读[执行器决策记录](docs/archive/kernel-baseline/adr-001-local-execution.md)和[配置说明](docs/guides/configuration.md)。
 
 ## 架构
 
@@ -225,39 +225,39 @@ deploy/        可选容器部署
 
 原生沙箱后端**独立暂缓**，不阻塞其余基线工作。当前本地执行不宣称具备沙箱隔离。
 
-各阶段依赖和验收条件见[实施路线](docs/kevin-implementation-roadmap.md)，Kevin 的完整产品方向见[产品架构](docs/kevin-product-architecture-plan.md)。
+各阶段依赖和验收条件见[实施路线](docs/plans/implementation-roadmap.md)，Kevin 的完整产品方向见[产品架构](docs/plans/product-architecture.md)。
 
 ## 文档
 
 | 从这里开始 | 深入了解 |
 | --- | --- |
-| [快速上手](docs/quickstart.md) | [系统基线](docs/agent-system-baseline.md) |
-| [配置说明](docs/configuration.md) | [架构说明](docs/architecture.md) |
-| [支持矩阵](docs/baseline/support-matrix.md) | [模块地图](docs/module-map.md) |
-| [实施证据](docs/baseline/b1-execution-evidence.md) | [Python → TypeScript 迁移](docs/typescript-migration-plan.md) |
+| [快速上手](docs/guides/quickstart.md) | [系统基线](docs/archive/kernel-baseline/agent-system-baseline.md) |
+| [配置说明](docs/guides/configuration.md) | [架构说明](docs/architecture.md) |
+| [支持矩阵](docs/archive/kernel-baseline/support-matrix.md) | [模块地图](docs/archive/module-map.md) |
+| [实施证据](docs/archive/kernel-baseline/b1-execution-evidence.md) | [Python → TypeScript 迁移](docs/archive/typescript-migration-plan.md) |
 
 ## 参与贡献
 
 Kevin 正在积极开发中。欢迎提交可复现的问题、范围明确的修复、模型服务兼容性验证，以及缺失的基线测试。
 
-1. 先阅读[工程规范](AGENTS.md)和[基线计划](docs/agent-system-baseline.md)，选择范围清晰的改动。
+1. 先阅读[工程规范](AGENTS.md)和[基线计划](docs/archive/kernel-baseline/agent-system-baseline.md)，选择范围清晰的改动。
 2. 保持客户端和 Host 的组装代码简洁，将行为放入对应领域模块。提交消息以 emoji 开头，例如 `📝 Refine README layout`。
-3. 执行 `bun run check`，说明实际验证了什么，区分 fixture 测试、真实模型和平台验证。
+3. 执行 `make check`，说明实际验证了什么，区分 fixture 测试、真实模型和平台验证。
 4. 提交 [Pull Request](https://github.com/Pixeldooooog/Kevin/pulls)，描述问题、改动与证据。Bug 和方案建议请使用 [Issues](https://github.com/Pixeldooooog/Kevin/issues)。
 
 <details>
 <summary><strong>开发命令</strong></summary>
 
 ```bash
-bun run host          # 启动 HTTP Host，不重新构建 Web
-bun run tui           # 启动终端界面
-bun run web           # 构建并托管 Web 界面
-bun run test          # Core 与 Host 测试
-bun run test-terminal # 终端检查与冒烟测试
-bun run check         # 类型检查、Web 构建、测试和终端检查
+make server        # 启动 HTTP Host，不重新构建 Web
+make tui           # 启动终端界面
+make web           # 构建并托管 Web 界面
+make test          # Host 包测试
+make test-terminal # 终端检查与冒烟测试
+make check         # 类型检查、Web 构建、测试、终端与文档检查
 ```
 
-开发前端时，先为 Host 配置 `CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`，再运行 `bun run dev-web`。
+开发前端时，先为 Host 配置 `CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`，再运行 `make dev`。
 
 </details>
 

@@ -1,5 +1,7 @@
 # Agent Runtime Design
 
+状态：已归档（2026-11-30）。早期设计与计划，只作历史参考。
+
 ## Goal
 
 Build a fresh agent runtime under `agent` that supports multiple model protocols, streaming, function tools, MCP tools, skill manifests, parallel tool execution, CLI chat, and FastAPI chat/SSE endpoints.

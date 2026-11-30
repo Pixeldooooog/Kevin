@@ -1,4 +1,4 @@
-> Agent core now lives in the private [Otto repository](https://github.com/Pixeldooooog/otto). Building Kevin requires Otto read access. See [setup and CI credentials](docs/otto-dependency.md).
+> Agent core now lives in the private [Otto repository](https://github.com/Pixeldooooog/otto). Building Kevin requires Otto read access. See [setup and CI credentials](docs/guides/otto-dependency.md).
 
 <a id="top"></a>
 
@@ -49,7 +49,7 @@ Kevin is being built as a personal agent that works with your files, tools, and 
 Today, the repository provides a TypeScript agent runtime, a browser interface, a terminal interface, and an SDK. The current focus is completing the execution and persistence foundation before expanding the personal product.
 
 > [!NOTE]
-> **Development preview.** Durable task recovery, Markdown-based personal memory, and background routines are still on the roadmap. Native sandbox backends are deferred; current local commands run with the host process's permissions. See the [support matrix](docs/baseline/support-matrix.md) for the tested scope.
+> **Development preview.** Durable task recovery, Markdown-based personal memory, and background routines are still on the roadmap. Native sandbox backends are deferred; current local commands run with the host process's permissions. See the [support matrix](docs/archive/kernel-baseline/support-matrix.md) for the tested scope.
 
 ## Work alongside Kevin
 
@@ -68,7 +68,7 @@ You need **Git**, **[Bun 1.4.4](https://bun.sh/)**, and credentials for a suppor
 ```bash
 git clone https://github.com/Pixeldooooog/Kevin.git kevin
 cd kevin
-bun run setup
+make setup
 cp .env.example .env
 ```
 
@@ -81,12 +81,12 @@ OPENAI_API_KEY=your-api-key
 OPENAI_MODEL=your-model-id
 ```
 
-For an OpenAI-compatible endpoint, also set `OPENAI_BASE_URL`. See [configuration](docs/configuration.md) for other providers and named profiles. Local execution does not mean offline inference: model requests go to the endpoint you configure.
+For an OpenAI-compatible endpoint, also set `OPENAI_BASE_URL`. See [configuration](docs/guides/configuration.md) for other providers and named profiles. Local execution does not mean offline inference: model requests go to the endpoint you configure.
 
 ### ③ Open Kevin
 
 ```bash
-bun run web
+make web
 ```
 
 Open **[http://127.0.0.1:8020/ui/](http://127.0.0.1:8020/ui/)**.
@@ -94,10 +94,10 @@ Open **[http://127.0.0.1:8020/ui/](http://127.0.0.1:8020/ui/)**.
 For the terminal interface, run this instead:
 
 ```bash
-bun run tui
+make tui
 ```
 
-The terminal provides `/status`, `/model`, `/sessions`, and `/resume`. Client behavior is still being consolidated around the shared runtime; see the [baseline plan](docs/agent-system-baseline.md).
+The terminal provides `/status`, `/model`, `/sessions`, and `/resume`. Client behavior is still being consolidated around the shared runtime; see the [baseline plan](docs/archive/kernel-baseline/agent-system-baseline.md).
 
 ### Try a first task
 
@@ -153,7 +153,7 @@ The live chat includes the warm-paper theme, dog avatar, and session states. The
 
 - After starting the Web UI, visit `/ui/?design` for character states, components, and light/dark palettes.
 - Visit `/ui/?design=workspace` to explore sources, draft editing, and review actions. This prototype uses sample data and never calls models or tools.
-- [Design specification](docs/design/kevin-ui.md): character, components, motion, and integration boundaries.
+- [Design specification](docs/specs/ui-design.md): character, components, motion, and integration boundaries.
 - [Antenna dog asset kit](assets/kevin-kit/v1/README.md): static illustrations for listening, thinking, working, approval, and more.
 
 </details>
@@ -167,7 +167,7 @@ The live chat includes the warm-paper theme, dog avatar, and session states. The
 | ⏱️ **Bounded commands** | Commands default to **30 s** with a **120 s** ceiling. stdout and stderr each retain up to **128 KiB**; larger results are explicitly marked as truncated. |
 | 💾 **Current storage** | Runs and tasks use a JSON store. SQLite has a feasibility spike, but a production adapter, crash recovery, and durable scheduling are not integrated yet. |
 
-Read the [execution decision record](docs/baseline/adr-001-local-execution.md) and [configuration reference](docs/configuration.md) before changing deployment or execution settings.
+Read the [execution decision record](docs/archive/kernel-baseline/adr-001-local-execution.md) and [configuration reference](docs/guides/configuration.md) before changing deployment or execution settings.
 
 ## Architecture
 
@@ -225,39 +225,39 @@ deploy/        Optional container deployment
 
 Native sandbox backends are **deferred independently** and do not block the remaining baseline work. Current local execution is not advertised as sandboxed.
 
-See the [implementation roadmap](docs/kevin-implementation-roadmap.md) for dependencies and acceptance criteria, and the [product architecture](docs/kevin-product-architecture-plan.md) for Kevin's longer-term direction.
+See the [implementation roadmap](docs/plans/implementation-roadmap.md) for dependencies and acceptance criteria, and the [product architecture](docs/plans/product-architecture.md) for Kevin's longer-term direction.
 
 ## Documentation
 
 | Start here | Go deeper |
 | --- | --- |
-| [Quickstart](docs/quickstart.md) | [System baseline](docs/agent-system-baseline.md) |
-| [Configuration](docs/configuration.md) | [Architecture](docs/architecture.md) |
-| [Support matrix](docs/baseline/support-matrix.md) | [Module map](docs/module-map.md) |
-| [Implementation evidence](docs/baseline/b1-execution-evidence.md) | [Python → TypeScript migration](docs/typescript-migration-plan.md) |
+| [Quickstart](docs/guides/quickstart.md) | [System baseline](docs/archive/kernel-baseline/agent-system-baseline.md) |
+| [Configuration](docs/guides/configuration.md) | [Architecture](docs/architecture.md) |
+| [Support matrix](docs/archive/kernel-baseline/support-matrix.md) | [Module map](docs/archive/module-map.md) |
+| [Implementation evidence](docs/archive/kernel-baseline/b1-execution-evidence.md) | [Python → TypeScript migration](docs/archive/typescript-migration-plan.md) |
 
 ## Contributing
 
 Kevin is under active development. Useful contributions include reproducible bugs, focused fixes, provider compatibility checks, and missing baseline tests.
 
-1. Read the [engineering guidelines](AGENTS.md) and [baseline plan](docs/agent-system-baseline.md) and choose a bounded change.
+1. Read the [engineering guidelines](AGENTS.md) and [baseline plan](docs/archive/kernel-baseline/agent-system-baseline.md) and choose a bounded change.
 2. Keep client/host wiring thin; put behavior in the relevant core domain module. Start commit messages with an emoji, for example `📝 Refine README layout`.
-3. Run `bun run check` and describe what you verified. Distinguish fixture tests from real-provider or platform validation.
+3. Run `make check` and describe what you verified. Distinguish fixture tests from real-provider or platform validation.
 4. Open a [pull request](https://github.com/Pixeldooooog/Kevin/pulls) with the problem, change, and evidence. Use [issues](https://github.com/Pixeldooooog/Kevin/issues) for bugs and proposals.
 
 <details>
 <summary><strong>Development commands</strong></summary>
 
 ```bash
-bun run host          # HTTP host without rebuilding the web UI
-bun run tui           # Terminal interface
-bun run web           # Build and serve the web UI
-bun run test          # Core and host tests
-bun run test-terminal # Terminal checks and smoke tests
-bun run check         # Type checks, web build, tests, and terminal checks
+make server        # HTTP host without rebuilding the web UI
+make tui           # Terminal interface
+make web           # Build and serve the web UI
+make test          # Host package tests
+make test-terminal # Terminal checks and smoke tests
+make check         # Type checks, web build, tests, terminal and docs checks
 ```
 
-For frontend development, configure `CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173` for the host, then run `bun run dev-web`.
+For frontend development, configure `CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173` for the host, then run `make dev`.
 
 </details>
 

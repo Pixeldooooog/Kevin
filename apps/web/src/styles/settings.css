@@ -1,5 +1,5 @@
 /* Dimensions derived from the measured Claude Desktop settings shell.
-   See docs/design/kevin-ui-measurements.md for sample and tolerances. */
+   See docs/research/ui-measurements.md for sample and tolerances. */
 .settings-dialog {
   width: min(1024px, calc(100vw - 48px));
   height: min(800px, calc(100dvh - 64px));

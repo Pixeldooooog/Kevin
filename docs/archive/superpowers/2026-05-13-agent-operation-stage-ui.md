@@ -1,5 +1,7 @@
 # Agent Operation Stage UI Design
 
+状态：已归档（2026-11-30）。早期设计与计划，只作历史参考。
+
 ## Goal
 
 Design a reusable UI pattern for agent products where the user sees two coordinated surfaces:

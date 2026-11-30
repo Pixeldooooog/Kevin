@@ -1,12 +1,14 @@
 # Roadmap
 
+状态：已归档（2026-11-30）。描述的是内核拆分前的结构，只作历史参考；现行结构见 [架构](../architecture.md)。
+
 ## Current direction
 
 Build and verify the complete Agent system baseline before finalizing the personal-agent product. TypeScript runtime cutover is complete; behavioral parity, durable execution and product acceptance remain separate gates.
 
-- [Agent system baseline and acceptance matrix](agent-system-baseline.md) owns architecture, contracts and K01–K18 acceptance.
-- [Implementation roadmap](kevin-implementation-roadmap.md) owns delivery dependencies.
-- [Kevin product architecture](kevin-product-architecture-plan.md) describes the full personal product target.
+- [Agent system baseline and acceptance matrix](kernel-baseline/agent-system-baseline.md) owns architecture, contracts and K01–K18 acceptance.
+- [Implementation roadmap](../plans/implementation-roadmap.md) owns delivery dependencies.
+- [Kevin product architecture](../plans/product-architecture.md) describes the full personal product target.
 
 ## Delivery gates
 
@@ -27,4 +29,4 @@ Existing Web/Terminal clients provide validation surfaces during B0–B3. Coding
 
 Track implementation, local tests, real provider/connector tests, platform isolation and release verification separately. No gate is complete merely because its document or package directory exists.
 
-2026-10-26 范围更新：沙箱后端独立暂缓，保留平台 executor/策略接口；本地默认不要求 Docker。继续其他基线建设，详见 [执行器 ADR](baseline/adr-001-local-execution.md)。
+2026-10-26 范围更新：沙箱后端独立暂缓，保留平台 executor/策略接口；本地默认不要求 Docker。继续其他基线建设，详见 [执行器 ADR](kernel-baseline/adr-001-local-execution.md)。

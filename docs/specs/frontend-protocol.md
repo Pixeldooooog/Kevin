@@ -2,7 +2,7 @@
 
 状态：方案稿（2026-10-26）。F0 已实现：`styles/tokens.css`、`copy/zh-CN.ts`、顶栏精简；F1–F5 尚未开始。本文回答四件事：界面怎么调整、风格怎么统一、App 用哪几种界面形态、前端与 Host 之间的协议怎么重写。
 
-视觉变量、角色造型与组件原型以 [kevin-ui.md](kevin-ui.md) 为准，本文不重复定义颜色值；信息架构与 API 目标沿用 [产品规划 §10](../kevin-product-architecture-plan.md) 和 [实施规划 §4.3、§6、§9](../kevin-implementation-roadmap.md)，本文把三者落到可执行的前端契约上。
+视觉变量、角色造型与组件原型以 [kevin-ui.md](ui-design.md) 为准，本文不重复定义颜色值；信息架构与 API 目标沿用 [产品规划 §10](../plans/product-architecture.md) 和 [实施规划 §4.3、§6、§9](../plans/implementation-roadmap.md)，本文把三者落到可执行的前端契约上。
 
 ## 1. 现状评估
 

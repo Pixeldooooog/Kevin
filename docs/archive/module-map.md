@@ -1,7 +1,9 @@
 # Module Map
 
-Kernel ownership and implementation sequence: [kernel boundaries](architecture/kernel-boundaries.md).
-Planned SDK package layout and migration: [SDK design PRD](architecture/sdk-design-prd.md). The previous `core/src/sdk` was removed; a local untracked copy may exist under `reference/`.
+状态：已归档（2026-11-30）。描述的是内核拆分前的结构，只作历史参考；现行结构见 [架构](../architecture.md)。
+
+Kernel ownership and implementation sequence: [kernel boundaries](kernel-baseline/kernel-boundaries.md).
+Planned SDK package layout and migration: [SDK design PRD](kernel-baseline/sdk-design-prd.md). The previous `core/src/sdk` was removed; a local untracked copy may exist under `reference/`.
 
 ## Workspace
 
